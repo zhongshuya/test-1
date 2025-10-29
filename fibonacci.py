@@ -11,19 +11,23 @@ from typing import List
 import argparse
 
 
-def fibonacci(n: int) -> List[int]:
-    """Return a list with the first n Fibonacci numbers.
+def fibonacci(n: int, seed: int = 0) -> List[int]:
+    """Return a list with the first n Fibonacci-like numbers.
+
+    This function generates a Fibonacci-style sequence where the first value
+    can be changed via `seed`. The second value is 1 by default, so the
+    sequence will be: seed, 1, seed+1, ...
 
     Args:
-        n: Number of Fibonacci numbers to generate. If n <= 0, returns [].
+        n: Number of numbers to generate. If n <= 0, returns [].
+        seed: The first number in the sequence (default 0).
 
     Returns:
-        A list of ints of length n containing the Fibonacci sequence starting
-        from 0, 1, 1, 2, ...
+        A list of ints of length n containing the generated sequence.
     """
     if n <= 0:
         return []
-    seq = [0]
+    seq = [seed]
     if n == 1:
         return seq
     seq.append(1)
@@ -36,9 +40,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Print Fibonacci numbers")
     parser.add_argument("--count", "-c", type=int, default=10,
                         help="How many Fibonacci numbers to print")
+    parser.add_argument("--seed", "-s", type=int, default=0,
+                        help="Optional first seed value (default 0)")
     args = parser.parse_args()
 
-    nums = fibonacci(args.count)
+    nums = fibonacci(args.count, seed=args.seed)
     print("\n".join(str(x) for x in nums))
 
 
